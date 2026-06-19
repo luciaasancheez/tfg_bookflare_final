@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Recomendaciones | BookFlare{% endblock %}
+
+{% block content %}
+
+<h1 class="section-title">Recomendaciones</h1>
+
+<p class="muted" style="margin-bottom:30px;">
+Selección automática basada en la valoración media de los lectores.
+</p>
+
+{% if libros %}
+
+<div class="recommendations-advanced">
+
+    {% for libro in libros %}
+
+    <div class="recommendation-card-advanced">
+
+        <div class="recommendation-cover-advanced">
+            {% if libro.portada %}
+                <img src="{% url 'ver_portada' libro.isbn %}">
+            {% else %}
+                <div class="no-cover">Sin portada</div>
+            {% endif %}
+        </div>
+
+        <div class="recommendation-info-advanced">
+
+            <!-- Nivel dinámico -->
+            <div class="recommendation-level">
+                {{ libro.nivel }}
+            </div>
+
+            <h2>
+                <a href="{% url 'libro_detalle' libro.isbn %}">
+                    {{ libro.titulo }}
+                </a>
+            </h2>
+
+            <div class="muted small">
+                {{ libro.autor }} · {{ libro.genero }}
+            </div>
+
+            <!-- Estrellas -->
+            <div class="stars-simple">
+                {% for i in "12345"|make_list %}
+                    {% if forloop.counter <= libro.estrellas_llenas %}
+                        ★
+                    {% else %}
+                        ☆
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <div class="muted small">
+                {{ libro.media_rating|floatformat:1 }} / 5 · {{ libro.total_resenas }} reseñas
+            </div>
+
+            <p class="recommendation-desc">
+                {{ libro.descripcion|truncatewords:25 }}
+            </p>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+<p class="muted">Aún no hay libros con valoraciones suficientes.</p>
+{% endif %}
+
+{% endblock %}

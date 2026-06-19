@@ -1,0 +1,87 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{% block title %}BookFlare{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container navbar__inner">
+
+            <!-- LOGO -->
+            <a class="navbar__brand" href="{% url 'principal' %}">
+                BookFlare
+            </a>
+
+            <!-- MENÚ CENTRAL -->
+            <ul class="navbar__menu">
+
+                <a class="navbar__link" href="{% url 'recomendaciones' %}">
+                Recomendaciones
+            </a>
+
+                <li class="navbar__item separator">|</li>
+
+                <li class="navbar__item">
+                    <a class="navbar__link" href="{% url 'lista_resenas' %}">
+                        Reseñas
+                    </a>
+                </li>
+
+            </ul>
+
+            <!-- ACCIONES DERECHA -->
+            <div class="navbar__actions">
+
+                {% if user.is_authenticated %}
+
+                    <span class="muted small">
+                        {{ user.username }}
+                    </span>
+
+                    <a class="btn btn--outline btn--sm" href="{% url 'perfil' %}">
+                        Mi perfil
+                    </a>
+
+                {% else %}
+
+                    <a class="btn btn--outline btn--sm" href="{% url 'login' %}">
+                        Entrar
+                    </a>
+
+                    <a class="btn btn--primary btn--sm" href="{% url 'register' %}">
+                        Registro
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+    </nav>
+
+    <main class="container main">
+
+        
+
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="alert alert--{{ message.tags|default:'info' }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+</body>
+</html>
